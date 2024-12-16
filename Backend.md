@@ -8,7 +8,65 @@ This are only the main frameworks used in this proyect, but there are also more 
 
 ## Starting
 
-The first things you have to know is what is Flask. What I recommend is to read the official docs of Flask. However, I'll give a quick explanation about the functionality and how the proyect is set to work.
+The first things you have to know is what is a **backend** of an app. 
+
+The backend of an app refers to the server-side infrastructure and logic that powers the app behind the scenes. It's what allows the app to store, process, retrieve (or get) data, comunicate with external services, and deliver content or responses to the **frontend** (which is the part of the app that the users see and interact with).
+
+The backend is responsible of the handling data, implementing the busines logic, providing an API, authentication and authorization, server-side processing and integration with external services. In short, the backend is the engine of an app, ensuring it can store data, perform operations, and support the user-facing frontend.
+
+There are multiple types of APIs, but in this case, the backend of this app is a `Web API`, that basically is a type of API which is accessed by the [HTTP or HTTPS](https://en.wikipedia.org/wiki/HTTP) protocol.
+
+### What is an API-RESTful?
+
+Let's start with the definition of an [API](https://en.wikipedia.org/wiki/API). An API (Aplication Programming Interface) is a set of definitions, protocols and tools that allow different systems, applications or services communicate each other. In other terms, is like a bridge that makes it easier to switch information between different pieces of software in a structured and controlated way. 
+
+An API acts as a **boundary or interface** that allows two software systems to communicate. It defines the "rules" or "signals" they use to exchange information. It is different from a User Interface because an API is not designed for humans but for machine-to-machine communication. 
+
+Then what is the purpouse of APIs?
+
+**Abstraction is the main purpouse**: APIs expose only the essential parts of a system, hiding unnecessary or complex details.  
+Let me explain better with an example: Instead of showing how a system processes a request, the API simply provides a specific action or data. This simplification makes it easier for developers to interact with software. Like what? Well for example the kernel of an OS provide some APIs. One of them are the [System Calls](https://en.wikipedia.org/wiki/System_call#The_library_as_an_intermediary). For example, in Linux based OS, system calls like: `read()`, `write()`, `open()`, or `fork()` are APIs exposed by the kernel. Through these system calls, programs interact with the kernel to perform low-level tasks (e.g., reading files, creating processes, etc.).
+
+---
+
+### 3. **Analogy: APIs as Building Blocks**
+- **Metaphor**: APIs are compared to **LEGO bricks**.  
+  - Each brick represents a specific piece of software, like a library or service.  
+  - APIs allow these bricks to "connect" to build something bigger, like joining software components to create a new application.  
+  - The act of joining pieces through APIs is called **integration**.
+
+---
+
+### 4. **Example: Weather Sensor API**
+- A weather sensor offering an API demonstrates how it works:
+  - **API Call**: A system sends a specific message (e.g., "What’s the weather now?").  
+  - **API Response**: The sensor sends back the requested data (e.g., "Sunny, 25°C").  
+  - **Integration**: A weather app might combine data from multiple weather sensor APIs to provide comprehensive forecasts.
+
+---
+
+### 5. **APIs as Contracts**
+- APIs are compared to **contracts**:
+  - The **API provider** agrees to maintain certain functionality.
+  - The **developer** agrees to use the API according to its defined rules.  
+  - If the API is stable and predictable, developers trust it more and are more likely to use it.
+
+---
+
+### 6. **Real-World Value**
+- APIs simplify complex systems by:
+  1. Standardizing how systems interact.
+  2. Promoting reusability (like using the same building blocks repeatedly).
+  3. Supporting modular software design, where small, independent parts work together.
+
+---
+
+### How to Think About It:
+- **APIs = Communication Tools**: They allow apps, services, or devices to talk to each other without knowing the internal workings of the other party.
+- **APIs = Building Blocks**: They let you combine functionality to create more complex systems, like adding a payment gateway to an e-commerce platform or integrating weather data into a travel app.
+- **APIs = Contracts**: They define expectations between providers and consumers, making systems reliable and interoperable.
+
+Let me know if you'd like to dive deeper into any part of this!
 
 ## Flask introduction
 
