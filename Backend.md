@@ -16,7 +16,9 @@ The backend is responsible of the handling data, implementing the busines logic,
 
 There are multiple types of APIs, but in this case, the backend of this app is a `Web API`, that basically is a type of API which is accessed by the [HTTP or HTTPS](https://en.wikipedia.org/wiki/HTTP) protocol.
 
-### What is an API-RESTful?
+## What is an API-RESTful?
+
+### API
 
 Let's start with the definition of an [API](https://en.wikipedia.org/wiki/API). An API (Aplication Programming Interface) is a set of definitions, protocols and tools that allow different systems, applications or services communicate each other. In other terms, is like a bridge that makes it easier to switch information between different pieces of software in a structured and controlated way. 
 
@@ -25,48 +27,156 @@ An API acts as a **boundary or interface** that allows two software systems to c
 Then what is the purpouse of APIs?
 
 **Abstraction is the main purpouse**: APIs expose only the essential parts of a system, hiding unnecessary or complex details.  
-Let me explain better with an example: Instead of showing how a system processes a request, the API simply provides a specific action or data. This simplification makes it easier for developers to interact with software. Like what? Well for example the kernel of an OS provide some APIs. One of them are the [System Calls](https://en.wikipedia.org/wiki/System_call#The_library_as_an_intermediary). For example, in Linux based OS, system calls like: `read()`, `write()`, `open()`, or `fork()` are APIs exposed by the kernel. Through these system calls, programs interact with the kernel to perform low-level tasks (e.g., reading files, creating processes, etc.).
+Let me explain better with an example: Instead of showing how a system processes a request, the API simply provides a specific action or data. This simplification makes it easier for developers to interact with software. Like what? Well for example the kernel of an OS provide some APIs. One of them are the [System Calls](https://en.wikipedia.org/wiki/System_call#The_library_as_an_intermediary). For example, in Linux based OS, system calls like: `read()`, `write()`, `open()`, or `fork()` are APIs exposed by the kernel. Through these system calls, programs interact with the kernel to perform low-level tasks (e.g., reading files, creating processes, etc.). There are hundreds of system calls in Linux, and they are mostly detailed and described to alow a program invoke them. For example [this](https://man.archlinux.org/man/syscalls.2.en) is a man page that contains documentation about them.
 
----
+#### More Examples
 
-### 3. **Analogy: APIs as Building Blocks**
-- **Metaphor**: APIs are compared to **LEGO bricks**.  
-  - Each brick represents a specific piece of software, like a library or service.  
-  - APIs allow these bricks to "connect" to build something bigger, like joining software components to create a new application.  
-  - The act of joining pieces through APIs is called **integration**.
+**Take this analogy: APIs as Building Blocks**: we can compare APIs with **LEGO bricks**, each brick represents a specific piece of software, like a library or service. APIs allow these bricks to "connect" to build something bigger, like joining software components to create a new application. The act of joining pieces through APIs is called **integration**.For example, we look into a weather sensor that offers an API, it demonstrates how it works:
+  1. **API Call**: A system sends a specific message (e.g., "What’s the weather now?").  
+  2. **API Response**: The sensor sends back the requested data (e.g., "Sunny, 25°C").  
+  3. **Integration**: A weather app might combine data from multiple weather sensor APIs to provide comprehensive forecasts.
 
----
-
-### 4. **Example: Weather Sensor API**
-- A weather sensor offering an API demonstrates how it works:
-  - **API Call**: A system sends a specific message (e.g., "What’s the weather now?").  
-  - **API Response**: The sensor sends back the requested data (e.g., "Sunny, 25°C").  
-  - **Integration**: A weather app might combine data from multiple weather sensor APIs to provide comprehensive forecasts.
-
----
-
-### 5. **APIs as Contracts**
-- APIs are compared to **contracts**:
-  - The **API provider** agrees to maintain certain functionality.
-  - The **developer** agrees to use the API according to its defined rules.  
-  - If the API is stable and predictable, developers trust it more and are more likely to use it.
-
----
-
-### 6. **Real-World Value**
-- APIs simplify complex systems by:
+#### Real-World Value
+APIs simplify complex systems by:
   1. Standardizing how systems interact.
   2. Promoting reusability (like using the same building blocks repeatedly).
   3. Supporting modular software design, where small, independent parts work together.
 
----
-
-### How to Think About It:
+#### How to Think About It:
 - **APIs = Communication Tools**: They allow apps, services, or devices to talk to each other without knowing the internal workings of the other party.
 - **APIs = Building Blocks**: They let you combine functionality to create more complex systems, like adding a payment gateway to an e-commerce platform or integrating weather data into a travel app.
 - **APIs = Contracts**: They define expectations between providers and consumers, making systems reliable and interoperable.
 
-Let me know if you'd like to dive deeper into any part of this!
+### REST
+
+[**REST (Representational State Transfer)**]() is an architectural style used to design web services and APIs that allows communication between systems over the internet. REST defines a set of principles and constraints for building lightweight, scalable, and easy-to-use APIs.
+
+#### **Core Principles of REST**
+
+1. **Client-Server Architecture**:
+   - REST separates the client (frontend) and server (backend) concerns.
+   - The client handles the user interface, while the server manages data and business logic.
+   - This separation improves scalability and flexibility.
+
+2. **Stateless Communication**:
+   - Each API request from the client to the server must contain all the information needed to fulfill the request.
+   - The server does not store any client-specific session information. This makes the communication "stateless."
+   - For example: If you send a request to retrieve data, the server doesn’t need to remember anything about your previous requests.
+
+3. **Uniform Interface**:
+   - REST APIs must follow consistent conventions, which makes them easy to understand and use.
+   - This uniformity is often achieved by following HTTP methods and standard status codes:
+     - **HTTP Methods**:
+       - `GET`: Retrieve data.
+       - `POST`: Create a new resource.
+       - `PUT`: Update an existing resource.
+       - `DELETE`: Remove a resource.
+     - **HTTP Status Codes**:
+       - `200 OK`: Request was successful.
+       - `404 Not Found`: Resource doesn’t exist.
+       - `500 Internal Server Error`: Something went wrong on the server.
+
+4. **Resource-Based**:
+   - In REST, everything is treated as a **resource**, such as users, products, or files.
+   - Resources are identified by **URIs (Uniform Resource Identifiers)**:
+     - Example: `https://api.example.com/users/123` refers to the user with ID 123.
+   - The API performs actions on these resources using HTTP methods.
+
+5. **Representation of Resources**:
+   - Resources are represented in a format that clients can understand, such as:
+     - JSON (most common).
+     - XML.
+     - HTML or plain text in some cases.
+   - Example: A response to `GET /users/123` might return:
+     ```json
+     {
+       "id": 123,
+       "name": "John Doe",
+       "email": "johndoe@example.com"
+     }
+     ```
+
+6. **Statelessness Promotes Scalability**:
+   - Since REST doesn’t rely on server-side sessions, servers can handle more requests without keeping track of client-specific state. This improves scalability.
+
+7. **Caching**:
+   - REST APIs support caching mechanisms to improve performance and reduce server load.
+   - Example: Using HTTP headers like `Cache-Control` or `ETag` to let the client cache responses for later use.
+
+8. **Layered System**:
+   - REST allows an architecture where components (e.g., servers, load balancers, proxies) are layered. The client doesn’t need to know if it's directly interacting with the origin server or an intermediary.
+
+---
+
+### **Key Advantages of REST**
+- **Simple and Lightweight**: REST works directly over HTTP, requiring no additional protocols.
+- **Scalable**: Statelessness and caching make it easy to scale RESTful APIs.
+- **Flexible and Language-Agnostic**: Any programming language can consume a RESTful API.
+- **Widely Supported**: REST is the most common standard for web APIs, making it compatible with many tools and systems.
+
+---
+
+### **REST in Action (Example)**
+
+#### Scenario: Retrieving user information from a REST API
+1. **Request**:
+   - A client sends an HTTP request to a server to retrieve data about a user with ID `123`.
+   ```http
+   GET /users/123 HTTP/1.1
+   Host: api.example.com
+   ```
+
+2. **Response**:
+   - The server responds with the requested resource in JSON format:
+   ```http
+   HTTP/1.1 200 OK
+   Content-Type: application/json
+   ```
+   ```json
+   {
+     "id": 123,
+     "name": "Alice",
+     "email": "alice@example.com"
+   }
+   ```
+
+#### Scenario: Creating a new user
+1. **Request**:
+   ```http
+   POST /users HTTP/1.1
+   Host: api.example.com
+   Content-Type: application/json
+   ```
+   ```json
+   {
+     "name": "Bob",
+     "email": "bob@example.com"
+   }
+   ```
+
+2. **Response**:
+   ```http
+   HTTP/1.1 201 Created
+   Content-Type: application/json
+   Location: /users/456
+   ```
+   ```json
+   {
+     "id": 456,
+     "name": "Bob",
+     "email": "bob@example.com"
+   }
+   ```
+
+---
+
+### **REST vs Other API Architectures**
+- REST is different from other styles, such as **SOAP** (which is more rigid and uses XML) or **GraphQL** (which gives clients more control over the structure of the response).
+
+---
+
+### **Conclusion**
+REST is all about providing a structured and consistent way for systems to interact. By leveraging HTTP and resources, RESTful APIs make communication simpler, scalable, and easier to use for developers. If you'd like, I can show how to build a simple REST API in a programming language of your choice!
 
 ## Flask introduction
 
